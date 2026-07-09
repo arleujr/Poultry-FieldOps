@@ -37,7 +37,7 @@
     "vite-plugin-pwa": "^1.0.2",
     "vitest": "^3.2.4",
     "vue-tsc": "^3.0.4",
-    "@vue/tsconfig": "^0.8.1",
+    "@vue/tsconfig": "^0.9.1",
     "@tsconfig/node22": "^22.0.2",
     "fake-indexeddb": "^6.1.0"
   }
