@@ -1,0 +1,1 @@
+"""Broiler field operations domain."""

@@ -1,0 +1,1 @@
+"""Operational occurrence management module."""

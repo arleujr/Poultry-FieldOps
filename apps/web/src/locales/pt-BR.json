@@ -1,0 +1,21 @@
+{
+  "navigation": {
+    "dashboard": "Início",
+    "dailyRecord": "Registro diário",
+    "occurrences": "Ocorrências",
+    "notifications": "Notificações",
+    "assistant": "Assistente",
+    "feed": "Ração",
+    "logout": "Sair"
+  },
+  "common": {
+    "loading": "Carregando...",
+    "retry": "Tentar novamente",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "back": "Voltar",
+    "confirm": "Confirmar",
+    "save": "Salvar",
+    "noData": "Nenhuma informação disponível."
+  }
+}

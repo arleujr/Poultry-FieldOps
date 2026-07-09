@@ -1,0 +1,83 @@
+[project]
+name = "poultry-fieldops-api"
+version = "0.4.0"
+description = "Operational field platform for integrated poultry systems"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.116,<0.117",
+  "uvicorn[standard]>=0.35,<0.36",
+  "sqlalchemy[asyncio]==2.0.51",
+  "asyncpg>=0.30,<0.31",
+  "aiosqlite>=0.21,<0.22",
+  "alembic==1.16.5",
+  "pydantic>=2.11,<2.12",
+  "pydantic-settings>=2.10,<2.11",
+  "pyjwt>=2.10,<2.11",
+  "pwdlib[argon2]>=0.2,<0.3",
+  "python-multipart>=0.0.20,<0.1",
+  "httpx>=0.28,<0.29",
+  "boto3>=1.39,<1.40",
+  "filetype>=1.2,<1.3",
+  "pillow>=11.3,<12",
+  "structlog>=25.4,<26",
+  "email-validator>=2.2,<2.3",
+  "slowapi>=0.1.9,<0.2",
+  "pywebpush>=2.0,<2.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<8.5",
+  "pytest-asyncio>=1.0,<1.1",
+  "pytest-cov>=6.2,<6.3",
+  "ruff>=0.12,<0.13",
+  "mypy>=1.16,<1.17",
+  "types-pyjwt>=1.7,<1.8",
+  "types-boto3>=1.39,<1.40"
+]
+
+[project.scripts]
+poultry-fieldops-api = "poultry_fieldops.main:run"
+poultry-fieldops-worker = "poultry_fieldops.outbox.worker:run"
+poultry-fieldops-seed = "poultry_fieldops.seed:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/poultry_fieldops"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q --disable-warnings --maxfail=1"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
+ignore = ["S101", "B008", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+"src/poultry_fieldops/seed.py" = ["S105", "S106"]
+"src/poultry_fieldops/auth/schemas.py" = ["S105"]
+"src/poultry_fieldops/config.py" = ["S105"]
+"src/poultry_fieldops/main.py" = ["S104"]
+"src/poultry_fieldops/media/storage.py" = ["S108"]
+"src/poultry_fieldops/outbox/worker.py" = ["S311"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["poultry_fieldops"]
+exclude = ["alembic"]
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "filetype.*", "pywebpush.*", "slowapi.*"]
+ignore_missing_imports = true

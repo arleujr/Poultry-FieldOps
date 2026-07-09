@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: poultry-fieldops-api-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: ./apps/api
+    dockerCommand: ./start-demo.sh
+    healthCheckPath: /health/ready
+    envVars:
+      - key: ENVIRONMENT
+        value: demonstration
+      - key: PORT
+        value: 10000
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: STORAGE_PROVIDER
+        value: s3
+      - key: STORAGE_ENDPOINT_URL
+        sync: false
+      - key: STORAGE_PUBLIC_ENDPOINT_URL
+        sync: false
+      - key: STORAGE_ACCESS_KEY
+        sync: false
+      - key: STORAGE_SECRET_KEY
+        sync: false
+      - key: STORAGE_BUCKET
+        value: fieldops-media
+      - key: WHATSAPP_PROVIDER
+        value: fake
+      - key: LANGUAGE_MODEL_PROVIDER
+        value: fake
+      - key: TRANSCRIPTION_PROVIDER
+        value: fake
+      - key: PUSH_PROVIDER
+        value: fake
